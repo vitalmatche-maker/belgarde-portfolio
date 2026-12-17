@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Belgarde V. Matche · Vidéaste &amp; Créateur de contenu culturel</title>
+<meta name="description" content="Belgarde V. Matche, vidéaste et créateur de contenu culturel à Porto-Novo. Couverture d'événements, vidéos, reportages et gestion de réseaux sociaux au Bénin.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --noir:#0a0a0a;
+  --noir2:#111111;
+  --carte:#141414;
+  --bord:#242424;
+  --ivoire:#f2efe9;
+  --gris:#c9c4bc;
+  --gris2:#948f87;
+  --orange:#ff5a1f;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--noir);color:var(--ivoire);font-family:'Poppins',system-ui,sans-serif;font-size:17px;line-height:1.65;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:1280px;margin:0 auto;padding:0 48px}
+
+/* ---------- NAV ---------- */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:22px 48px;background:rgba(10,10,10,.78);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.07)}
+.logo{font-family:'Anton',sans-serif;font-size:24px;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;white-space:nowrap}
+.logo span{color:var(--orange)}
+.nav-liens{display:flex;gap:34px;font-size:15px;font-weight:500;color:var(--gris)}
+.nav-liens a{text-decoration:none;transition:color .2s}
+.nav-liens a:hover{color:var(--orange)}
+.nav-cta{border:1.5px solid var(--orange);color:var(--orange);padding:11px 22px;border-radius:999px;font-size:14px;font-weight:600;letter-spacing:.04em;text-decoration:none;white-space:nowrap;transition:.2s}
+.nav-cta:hover{background:var(--orange);color:#0a0a0a}
+.nav-mobile{display:none}
+
+/* ---------- HERO ---------- */
+.hero{position:relative;min-height:100vh;display:flex;align-items:flex-end;overflow:hidden;padding:130px 0 64px}
+.hero-bg{position:absolute;inset:0;background:url('assets/rituel-snake.jpg') center 42%/cover no-repeat;filter:brightness(.5) saturate(1.08);transform:scale(1.03)}
+.hero-voile{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,10,.72) 0%,rgba(10,10,10,.28) 38%,rgba(10,10,10,.86) 82%,#0a0a0a 100%)}
+.hero .wrap{position:relative;z-index:2;width:100%}
+.kicker{display:inline-block;font-size:14px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--orange);margin-bottom:22px}
+.hero h1{font-family:'Anton',sans-serif;font-weight:400;font-size:clamp(58px,9.6vw,138px);line-height:.9;letter-spacing:.005em;text-transform:uppercase}
+.hero h1 em{font-style:normal;color:var(--orange)}
+.hero-texte{max-width:600px;margin-top:28px;font-size:19px;line-height:1.6;color:#dedad3}
+.hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:36px}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--orange);color:#0a0a0a;font-weight:600;font-size:16px;padding:17px 30px;border-radius:999px;text-decoration:none;transition:.2s}
+.btn:hover{filter:brightness(1.1);transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.4)}
+.btn.ghost:hover{border-color:#fff;filter:none}
+.hero-bas{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;margin-top:40px;font-size:15px;color:var(--gris);font-weight:500}
+.hero-bas b{color:var(--ivoire);font-weight:600}
+.hero-bas .point{display:inline-block;width:9px;height:9px;border-radius:50%;background:#2ecc71;margin-right:8px;vertical-align:1px}
+
+/* ---------- CHIFFRES ---------- */
+.chiffres{display:grid;grid-template-columns:repeat(4,1fr);background:var(--noir2);border-top:1px solid var(--bord);border-bottom:1px solid var(--bord)}
+.chiffre{padding:36px 20px;text-align:center;border-right:1px solid var(--bord)}
+.chiffre:last-child{border-right:0}
+.chiffre b{font-family:'Anton',sans-serif;font-weight:400;font-size:46px;line-height:1.05;display:block}
+.chiffre b i{font-style:normal;color:var(--orange)}
+.chiffre span{display:block;margin-top:6px;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--gris2);font-weight:500}
+
+/* ---------- SECTIONS ---------- */
+section{padding:104px 0}
+.sec-head{margin-bottom:46px}
+.sec-head .kicker{margin-bottom:14px}
+h2.titre{font-family:'Anton',sans-serif;font-weight:400;font-size:clamp(42px,5.4vw,72px);line-height:.95;letter-spacing:.01em;text-transform:uppercase}
+h2.titre span{color:var(--orange)}
+.sec-head p{margin-top:16px;max-width:640px;color:var(--gris);font-size:17px}
+
+/* ---------- PROJETS ---------- */
+.projets-grille{display:grid;grid-template-columns:1.35fr 1fr 1fr;grid-template-rows:300px 300px;gap:22px}
+.projet{position:relative;border-radius:14px;overflow:hidden;background:var(--carte)}
+.projet img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.projet:hover img{transform:scale(1.05)}
+.projet:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,10,0) 38%,rgba(10,10,10,.9) 100%);pointer-events:none}
+.projet.big{grid-row:span 2}
+.projet .txt{position:absolute;left:26px;right:26px;bottom:24px;z-index:2}
+.projet .tag{display:inline-block;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;background:var(--orange);color:#0a0a0a;padding:5px 12px;border-radius:999px;margin-bottom:12px}
+.projet h3{font-family:'Anton',sans-serif;font-weight:400;font-size:30px;line-height:1.05;text-transform:uppercase;letter-spacing:.01em}
+.projet.big h3{font-size:46px}
+.projet p{margin-top:6px;font-size:15px;color:#d6d1c8;font-weight:400}
+.projet p b{color:var(--orange);font-weight:600}
+.plus{display:inline-flex;align-items:center;gap:10px;margin-top:34px;font-size:15px;font-weight:600;color:var(--ivoire);text-decoration:none;border-bottom:1px solid var(--orange);padding-bottom:5px}
+.plus:hover{color:var(--orange)}
+
+/* ---------- PROJETS : BOUTON LIRE ---------- */
+.lire-projet{display:inline-flex;align-items:center;gap:8px;margin-top:12px;background:none;border:0;padding:0;font-family:inherit;font-size:14.5px;font-weight:600;color:var(--orange);cursor:pointer;letter-spacing:.01em}
+.lire-projet span{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--orange);color:#0a0a0a;font-size:9px;padding-left:1px}
+.lire-projet:hover{text-decoration:underline;text-underline-offset:3px}
+
+/* ---------- VIDEOS ---------- */
+#videos{background:linear-gradient(180deg,var(--noir) 0%,#0d0d0d 50%,var(--noir) 100%)}
+.videos-grille{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.video{position:relative;display:block;width:100%;margin:0;padding:0;border:1px solid var(--bord);border-radius:16px;overflow:hidden;background:var(--carte);cursor:pointer;text-align:left;color:inherit;font-family:inherit;appearance:none;-webkit-appearance:none}
+.video:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.video .poster{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;object-position:center;transition:transform .6s ease,filter .4s ease;filter:saturate(.96)}
+.video:hover .poster{transform:scale(1.045);filter:saturate(1.05)}
+.video:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,10,.12) 0%,rgba(10,10,10,0) 30%,rgba(10,10,10,.55) 60%,rgba(10,10,10,.96) 100%);pointer-events:none}
+.video .lecture-icone{position:absolute;top:46%;left:50%;transform:translate(-50%,-50%);z-index:2;width:66px;height:66px;border-radius:50%;background:rgba(255,90,31,.94);color:#0a0a0a;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.45);transition:transform .25s ease,background .25s ease}
+.video .lecture-icone svg{width:24px;height:24px;margin-left:4px}
+.video:hover .lecture-icone{transform:translate(-50%,-50%) scale(1.1);background:var(--ivoire)}
+.video .duree{position:absolute;top:14px;right:14px;z-index:2;background:rgba(10,10,10,.8);backdrop-filter:blur(4px);color:#fff;font-size:13px;font-weight:600;letter-spacing:.03em;padding:4px 10px;border-radius:999px}
+.video .meta{position:absolute;left:18px;right:18px;bottom:16px;z-index:2;display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.video .etiquette{display:inline-block;font-size:12.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;background:var(--orange);color:#0a0a0a;padding:4px 11px;border-radius:999px}
+.video strong{font-family:'Anton',sans-serif;font-weight:400;font-size:23px;line-height:1.08;letter-spacing:.015em;text-transform:uppercase;color:var(--ivoire)}
+.video small{font-size:14px;line-height:1.42;color:#d6d1c8;font-weight:400}
+.video-cta{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:12px;aspect-ratio:9/16;border:1.5px dashed rgba(255,90,31,.65);border-radius:16px;padding:30px 28px;text-decoration:none;background:radial-gradient(ellipse at 20% 0%,rgba(255,90,31,.24),transparent 62%),var(--carte);transition:transform .25s ease,border-color .25s ease}
+.video-cta:hover{transform:translateY(-4px);border-color:var(--orange);border-style:solid}
+.video-cta .etiquette{display:inline-block;font-size:12.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;background:var(--orange);color:#0a0a0a;padding:4px 11px;border-radius:999px}
+.video-cta strong{font-family:'Anton',sans-serif;font-weight:400;font-size:36px;line-height:1.04;letter-spacing:.015em;text-transform:uppercase;color:var(--ivoire)}
+.video-cta strong em{font-style:normal;color:var(--orange)}
+.video-cta p{font-size:16px;line-height:1.6;color:var(--gris)}
+.video-cta-lien{margin-top:6px;font-size:16px;font-weight:600;color:var(--orange);border-bottom:1px solid var(--orange);padding-bottom:4px}
+
+/* ---------- LECTEUR (LIGHTBOX) ---------- */
+.lecture{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;padding:56px 24px 24px}
+.lecture.ouvert{display:flex}
+.lecture-fond{position:absolute;inset:0;background:rgba(5,5,5,.92);backdrop-filter:blur(8px)}
+.lecture-boite{position:relative;z-index:2;width:min(100%,calc((84vh - 70px) * 9 / 16));max-width:560px;display:flex;flex-direction:column;gap:14px}
+.lecture-boite.large{width:min(100%,1080px)}
+.lecture video{width:100%;max-height:78vh;background:#000;border-radius:14px;box-shadow:0 30px 80px rgba(0,0,0,.7);display:block;object-fit:contain}
+.lecture-titre{font-family:'Anton',sans-serif;font-size:22px;letter-spacing:.02em;text-transform:uppercase;color:var(--ivoire);text-align:center;padding:0 46px;line-height:1.15}
+.lecture-fermer{position:absolute;top:-46px;right:0;z-index:3;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.28);background:rgba(20,20,20,.85);color:#fff;font-size:17px;line-height:1;display:grid;place-items:center;cursor:pointer;transition:.2s;font-family:inherit}
+.lecture-fermer:hover{background:var(--orange);color:#0a0a0a;border-color:var(--orange)}
+body.lecture-ouverte{overflow:hidden}
+
+/* ---------- REFERENCES ---------- */
+.logos{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.logo-carte{background:var(--ivoire);border-radius:16px;height:156px;display:grid;place-items:center;padding:24px 26px}
+.logo-carte img{max-width:80%;max-height:76px;width:auto;height:auto;object-fit:contain}
+
+/* ---------- EVENEMENTS ---------- */
+.evenements{border-top:1px solid var(--bord);border-bottom:1px solid var(--bord);padding:56px 0;background:var(--noir2)}
+.ev-titre{text-align:center;font-size:15px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--gris2);margin-bottom:26px}
+.ev-liste{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 18px}
+.ev-liste span{font-family:'Anton',sans-serif;font-size:clamp(20px,2.4vw,32px);letter-spacing:.03em;text-transform:uppercase;color:var(--ivoire);padding:8px 20px;border:1px solid var(--bord);border-radius:999px;background:#0d0d0d}
+.ev-liste span:nth-child(even){color:var(--orange);border-color:rgba(255,90,31,.35)}
+
+/* ---------- A PROPOS ---------- */
+.apropos-grille{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;align-items:center}
+.mosaique{position:relative;padding-bottom:70px}
+.mosaique .photo1{border-radius:16px;overflow:hidden;width:88%}
+.mosaique .photo1 img{width:100%;height:560px;object-fit:cover;object-position:center top}
+.mosaique .photo2{position:absolute;right:0;bottom:0;width:46%;border-radius:14px;overflow:hidden;border:6px solid var(--noir);box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.mosaique .photo2 img{width:100%;height:250px;object-fit:cover;object-position:center 25%}
+.apropos-txt p{color:var(--gris);margin-top:20px;font-size:17px}
+.apropos-txt p strong{color:var(--ivoire);font-weight:600}
+.apropos-txt .citation{font-size:22px;color:var(--ivoire);font-weight:500;line-height:1.5;margin-top:26px}
+.apropos-txt .citation em{font-style:normal;color:var(--orange)}
+.faits{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.faits span{font-size:14.5px;font-weight:500;padding:10px 18px;border-radius:999px;background:var(--carte);border:1px solid var(--bord);color:var(--gris)}
+.faits span b{color:var(--orange);font-weight:600}
+
+/* ---------- SERVICES ---------- */
+.services-grille{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.service{background:var(--carte);border:1px solid var(--bord);border-radius:16px;padding:32px 26px;transition:.25s}
+.service:hover{border-color:rgba(255,90,31,.55);transform:translateY(-4px)}
+.service .num{font-family:'Anton',sans-serif;font-size:34px;color:var(--orange);line-height:1;display:block;margin-bottom:38px}
+.service h3{font-size:20px;font-weight:600;margin-bottom:10px;line-height:1.3}
+.service p{font-size:15.5px;line-height:1.65;color:var(--gris2)}
+
+/* ---------- AUDIENCE ---------- */
+.audience{background:var(--noir2);border-top:1px solid var(--bord);border-bottom:1px solid var(--bord)}
+.aud-grille{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.reseau{background:#0c0c0c;border:1px solid var(--bord);border-radius:16px;padding:30px 28px;display:flex;flex-direction:column;justify-content:space-between}
+.reseau .nom{font-size:16px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--gris)}
+.reseau b{font-family:'Anton',sans-serif;font-weight:400;font-size:64px;line-height:1;margin:22px 0 4px}
+.reseau small{font-size:14.5px;color:var(--gris2)}
+.reseau.acc{background:var(--orange);color:#0a0a0a;border-color:var(--orange)}
+.reseau.acc .nom,.reseau.acc small{color:#2a1207}
+
+/* ---------- TEMOIGNAGES ---------- */
+.temoins{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.temoin{background:var(--carte);border:1px solid var(--bord);border-radius:16px;padding:36px 34px;display:flex;flex-direction:column;justify-content:space-between}
+.temoin .guill{font-family:'Anton',sans-serif;font-size:58px;line-height:.6;color:var(--orange);display:block;margin-bottom:18px}
+.temoin blockquote{font-size:18px;line-height:1.7;color:#e7e2da}
+.temoin blockquote p+p{margin-top:12px}
+.temoin .auteur{margin-top:28px}
+.temoin .auteur b{display:block;font-size:18px;font-weight:600;color:var(--orange)}
+.temoin .auteur span{font-size:14.5px;color:var(--gris2)}
+
+/* ---------- TARIFS ---------- */
+.tarifs-grille{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.tarif{background:var(--carte);border:1px solid var(--bord);border-radius:16px;padding:28px 26px;display:flex;flex-direction:column;justify-content:space-between;min-height:168px}
+.tarif h3{font-size:16px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--gris)}
+.tarif b{font-family:'Anton',sans-serif;font-weight:400;font-size:38px;line-height:1.1;color:var(--ivoire);margin-top:20px}
+.tarif b i{font-style:normal;color:var(--orange);font-size:22px;margin-left:4px}
+.tarif small{display:block;font-size:14px;color:var(--gris2);margin-top:4px}
+.tarif.discute b{font-size:30px}
+.note{font-size:14.5px;color:var(--gris2);margin-top:22px;max-width:760px}
+
+/* ---------- CONTACT ---------- */
+.contact{padding:110px 0 0}
+.contact-boite{background:radial-gradient(ellipse at 15% 0%,rgba(255,90,31,.2),transparent 55%),var(--carte);border:1px solid var(--bord);border-radius:24px;padding:64px 58px;display:grid;grid-template-columns:1.25fr 1fr;gap:56px;align-items:center}
+.contact h2{font-family:'Anton',sans-serif;font-weight:400;font-size:clamp(46px,6vw,86px);line-height:.92;text-transform:uppercase}
+.contact h2 span{color:var(--orange)}
+.contact .intro{margin-top:20px;color:var(--gris);font-size:17px;max-width:480px}
+.contact-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px}
+.contact-infos{display:flex;flex-direction:column;gap:22px}
+.info b{display:block;font-size:14px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--orange);margin-bottom:5px}
+.info a{font-size:18px;font-weight:500;color:var(--ivoire);text-decoration:none;line-height:1.5;word-break:break-word}
+.info a:hover{color:var(--orange)}
+.info span{font-size:18px;color:var(--ivoire);font-weight:500}
+.pied{padding:42px 0 46px;margin-top:64px;border-top:1px solid var(--bord);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;font-size:14.5px;color:var(--gris2)}
+.pied a{color:var(--gris);text-decoration:none;font-weight:500}
+.pied a:hover{color:var(--orange)}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width:1100px){
+  .projets-grille{grid-template-columns:1.2fr 1fr;grid-template-rows:280px 280px 280px}
+  .projet.big{grid-row:span 2}
+  .services-grille{grid-template-columns:1fr 1fr}
+  .tarifs-grille{grid-template-columns:1fr 1fr}
+  .contact-boite{grid-template-columns:1fr;padding:48px 38px}
+}
+@media (max-width:900px){
+  .wrap{padding:0 22px}
+  .nav{padding:16px 22px}
+  .nav-liens,.nav-cta{display:none}
+  .nav-mobile{display:flex;gap:22px;overflow-x:auto;padding:12px 22px;background:var(--noir2);border-bottom:1px solid var(--bord);position:fixed;top:62px;left:0;right:0;z-index:49;scrollbar-width:none}
+  .nav-mobile::-webkit-scrollbar{display:none}
+  .nav-mobile a{text-decoration:none;font-size:14.5px;font-weight:500;color:var(--gris);white-space:nowrap}
+  section{padding:76px 0}
+  .hero{padding:170px 0 50px;min-height:auto}
+  .hero-texte{font-size:17.5px}
+  .chiffres{grid-template-columns:1fr 1fr}
+  .chiffre:nth-child(2){border-right:0}
+  .chiffre:nth-child(1),.chiffre:nth-child(2){border-bottom:1px solid var(--bord)}
+  .chiffre b{font-size:40px}
+  .projets-grille{grid-template-columns:1fr;grid-template-rows:none;grid-auto-rows:330px}
+  .projet.big{grid-row:auto}
+  .projet.big h3{font-size:36px}
+  .apropos-grille{grid-template-columns:1fr;gap:52px}
+  .mosaique{max-width:520px}
+  .mosaique .photo1 img{height:460px}
+  .mosaique .photo2 img{height:210px}
+  .logos{grid-template-columns:1fr 1fr;gap:12px}
+  .logo-carte{height:112px;padding:16px}
+  .logo-carte img{max-height:56px;max-width:84%}
+  .videos-grille{grid-template-columns:repeat(2,1fr);gap:14px}
+  .video{border-radius:14px}
+  .video-cta{border-radius:14px;padding:18px 14px;gap:8px}
+  .video-cta .etiquette{font-size:11px;padding:3px 9px}
+  .video-cta strong{font-size:22px}
+  .video-cta p{font-size:13px;line-height:1.5}
+  .video-cta-lien{font-size:13.5px}
+  .video .lecture-icone{width:52px;height:52px}
+  .video .lecture-icone svg{width:19px;height:19px}
+  .video .duree{top:10px;right:10px;font-size:12px;padding:3px 8px}
+  .video .meta{left:12px;right:12px;bottom:12px;gap:5px}
+  .video .etiquette{font-size:11.5px;padding:3px 9px}
+  .video strong{font-size:18px}
+  .video small{font-size:12.5px}
+  .lecture{padding:52px 14px 18px}
+  .lecture-boite{width:min(100%,calc((82vh - 70px) * 9 / 16))}
+  .lecture-titre{font-size:18px}
+  .services-grille{grid-template-columns:1fr}
+  .aud-grille{grid-template-columns:1fr}
+  .temoins{grid-template-columns:1fr}
+  .tarifs-grille{grid-template-columns:1fr}
+  .contact{padding-top:80px}
+  .contact-boite{padding:38px 24px;gap:40px}
+  .pied{justify-content:center;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <a class="logo" href="#accueil">Belgarde <span>V. Matche</span></a>
+  <nav class="nav-liens">
+    <a href="#projets">Projets</a>
+    <a href="#videos">Vidéos</a>
+    <a href="#apropos">À propos</a>
+    <a href="#services">Services</a>
+    <a href="#tarifs">Tarifs</a>
+  </nav>
+  <a class="nav-cta" href="#contact">Me contacter</a>
+</header>
+<div class="nav-mobile">
+  <a href="#projets">Projets</a>
+  <a href="#videos">Vidéos</a>
+  <a href="#apropos">À propos</a>
+  <a href="#services">Services</a>
+  <a href="#tarifs">Tarifs</a>
+  <a href="#contact">Contact</a>
+</div>
+
+<!-- ===== HERO ===== -->
+<header class="hero" id="accueil">
+  <div class="hero-bg"></div>
+  <div class="hero-voile"></div>
+  <div class="wrap">
+    <div class="kicker">Belgarde V. Matche · Vidéaste &amp; créateur de contenu culturel</div>
+    <h1>Je filme<br><em>la culture</em><br>béninoise.</h1>
+    <p class="hero-texte">Vidéaste et community manager à Porto-Novo. Je couvre les plus grands événements du Bénin, de l'annonce jusqu'à la dernière vidéo publiée.</p>
+    <div class="hero-actions">
+      <a class="btn" href="#projets">▶ Voir mes projets</a>
+      <a class="btn ghost" href="#contact">Me contacter</a>
+    </div>
+    <div class="hero-bas">
+      <span><span class="point"></span><b>Disponible</b> pour vos événements et vos marques</span>
+      <span>Porto-Novo, Bénin · <b>Depuis 2020</b></span>
+    </div>
+  </div>
+</header>
+
+<!-- ===== CHIFFRES ===== -->
+<div class="chiffres">
+  <div class="chiffre"><b>300<i>+</i></b><span>Vidéos produites</span></div>
+  <div class="chiffre"><b>20M<i>+</i></b><span>Vues cumulées</span></div>
+  <div class="chiffre"><b>35K<i>+</i></b><span>Abonnés TikTok</span></div>
+  <div class="chiffre"><b>08</b><span>Festivals couverts</span></div>
+</div>
+
+<!-- ===== PROJETS ===== -->
+<section id="projets">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">Sélection</div>
+      <h2 class="titre">Projets <span>récents</span></h2>
+    </div>
+    <div class="projets-grille">
+      <article class="projet big">
+        <img src="assets/hunwe.jpg" alt="Hunwê 2026" style="object-position:center 38%">
+        <div class="txt">
+          <span class="tag">Événement</span>
+          <h3>Hunwê 2026</h3>
+          <p>Avant, live, reels et aftermovie · <b>14K réactions</b></p>
+          <button class="lire-projet" type="button" data-video="videos/hunwe-2026-aftermovie.mp4" data-poster="assets/posters/hunwe-2026-aftermovie.jpg" data-titre="Hunwê 2026 : aftermovie" data-format="vertical"><span>▶</span>Voir la vidéo</button>
+        </div>
+      </article>
+      <article class="projet">
+        <img src="assets/fica.jpg" alt="Façade Segan, FICA Segan 2026" style="object-position:center 30%">
+        <div class="txt">
+          <span class="tag">FICA Segan 2026</span>
+          <h3>Façade Segan</h3>
+          <p>Couverture du festival à Dangbo · <b>7&#8239;000 réactions</b></p>
+          <button class="lire-projet" type="button" data-video="videos/fica-segan-2026.mp4" data-poster="assets/posters/fica-segan-2026.jpg" data-titre="FICA Segan 2026 : costumes et coulisses" data-format="vertical"><span>▶</span>Voir la vidéo</button>
+        </div>
+      </article>
+      <article class="projet">
+        <img src="assets/gaani.jpg" alt="Gaani 2026 à Nikki" style="object-position:center 28%">
+        <div class="txt">
+          <span class="tag">Reportage</span>
+          <h3>Gaani 2026</h3>
+          <p>Nikki · Reportage et diffusion sur les réseaux</p>
+          <button class="lire-projet" type="button" data-video="videos/gaani-nikki-2026.mp4" data-poster="assets/posters/gaani-nikki-2026.jpg" data-titre="Gaani 2026 : ambiance à Nikki" data-format="vertical"><span>▶</span>Voir la vidéo</button>
+        </div>
+      </article>
+      <article class="projet">
+        <img src="assets/masques-egungun.jpg" alt="Festival des Masques, danse Egungun" style="object-position:center 35%">
+        <div class="txt">
+          <span class="tag">Porto-Novo · 2024-2026</span>
+          <h3>Festival des Masques</h3>
+          <p>Trois éditions couvertes, des dizaines de vidéos</p>
+          <button class="lire-projet" type="button" data-video="videos/festival-masques-assassa.mp4" data-poster="assets/posters/festival-masques-assassa.jpg" data-titre="Festival des Masques : le masque Assassa" data-format="vertical"><span>▶</span>Voir la vidéo</button>
+        </div>
+      </article>
+      <article class="projet">
+        <img src="assets/ganvie.jpg" alt="Ganvié, la Venise de l'Afrique">
+        <div class="txt">
+          <span class="tag">Documentaire</span>
+          <h3>Ganvié</h3>
+          <p>La Venise de l'Afrique · Réalisation et montage</p>
+          <button class="lire-projet" type="button" data-video="videos/visite-ganvie.mp4" data-poster="assets/posters/visite-ganvie.jpg" data-titre="Visite de Ganvié" data-format="vertical"><span>▶</span>Voir la vidéo</button>
+        </div>
+      </article>
+    </div>
+    <a class="plus" href="#contact">Un projet en tête ? Parlons-en →</a>
+  </div>
+</section>
+
+<!-- ===== VIDEOS ===== -->
+<section id="videos">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">Montages &amp; réalisations</div>
+      <h2 class="titre">Mes vidéos <span>en mouvement</span></h2>
+      <p>Festivals, marques, tourisme et documentaire : quelques montages réalisés ces derniers mois. Cliquez sur une affiche pour lancer la lecture, la vidéo ne se charge qu'à ce moment-là.</p>
+    </div>
+    <div class="videos-grille">
+
+      <button class="video" type="button" data-video="videos/hunwe-2026-aftermovie.mp4" data-poster="assets/posters/hunwe-2026-aftermovie.jpg" data-titre="Hunwê 2026 : aftermovie" aria-label="Lire la vidéo : Hunwê 2026, aftermovie">
+        <img class="poster" src="assets/posters/hunwe-2026-aftermovie.jpg" alt="" loading="lazy">
+        <span class="lecture-icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l15 8-15 8z"/></svg></span>
+        <span class="duree">0:15</span>
+        <span class="meta"><span class="etiquette">Aftermovie</span><strong>Hunwê 2026</strong><small>L'aftermovie du festival à Porto-Novo</small></span>
+      </button>
+
+      <button class="video" type="button" data-video="videos/fica-segan-2026.mp4" data-poster="assets/posters/fica-segan-2026.jpg" data-titre="FICA Segan 2026 : costumes et coulisses" aria-label="Lire la vidéo : FICA Segan 2026, costumes et coulisses">
+        <img class="poster" src="assets/posters/fica-segan-2026.jpg" alt="" loading="lazy">
+        <span class="lecture-icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l15 8-15 8z"/></svg></span>
+        <span class="duree">0:18</span>
+        <span class="meta"><span class="etiquette">Festival</span><strong>FICA Segan 2026</strong><small>Costumes et coulisses à Dangbo</small></span>
+      </button>
+
+      <button class="video" type="button" data-video="videos/gaani-nikki-2026.mp4" data-poster="assets/posters/gaani-nikki-2026.jpg" data-titre="Gaani 2026 : ambiance à Nikki" aria-label="Lire la vidéo : Gaani 2026, ambiance à Nikki">
+        <img class="poster" src="assets/posters/gaani-nikki-2026.jpg" alt="" loading="lazy">
+        <span class="lecture-icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l15 8-15 8z"/></svg></span>
+        <span class="duree">0:16</span>
+        <span class="meta"><span class="etiquette">Reportage</span><strong>Gaani 2026</strong><small>L'ambiance de la célébration à Nikki</small></span>
+      </button>
+
+      <button class="video" type="button" data-video="videos/festival-masques-assassa.mp4" data-poster="assets/posters/festival-masques-assassa.jpg" data-titre="Festival des Masques : le masque Assassa" aria-label="Lire la vidéo : Festival des Masques, le masque Assassa">
+        <img class="poster" src="assets/posters/festival-masques-assassa.jpg" alt="" loading="lazy">
+        <span class="lecture-icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l15 8-15 8z"/></svg></span>
+        <span class="duree">0:19</span>
+        <span class="meta"><span class="etiquette">Festival des Masques</span><strong>Masque Assassa</strong><small>Danse et rituel à Porto-Novo</small></span>
+      </button>
+
+      <button class="video" type="button" data-video="videos/terre-dether-documentaire.mp4" data-poster="assets/posters/terre-dether-documentaire.jpg" data-titre="Terre d'Ether : documentaire" aria-label="Lire la vidéo : Terre d'Ether, documentaire">
+        <img class="poster" src="assets/posters/terre-dether-documentaire.jpg" alt="" loading="lazy">
+        <span class="lecture-icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l15 8-15 8z"/></svg></span>
+        <span class="duree">6:50</span>
+        <span class="meta"><span class="etiquette">Documentaire</span><strong>Terre d'Ether</strong><small>Immersion au cœur des plantes et des savoirs</small></span>
+      </button>
+
+      <button class="video" type="button" data-video="videos/cocktail-akron.mp4" data-poster="assets/posters/cocktail-akron.jpg" data-titre="Cocktail Akron : spot bar-restaurant" aria-label="Lire la vidéo : Cocktail Akron, spot bar-restaurant">
+        <img class="poster" src="assets/posters/cocktail-akron.jpg" alt="" loading="lazy">
+        <span class="lecture-icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l15 8-15 8z"/></svg></span>
+        <span class="duree">0:23</span>
+        <span class="meta"><span class="etiquette">Marque</span><strong>Cocktail Akron</strong><small>Spot pour un bar-restaurant à Porto-Novo</small></span>
+      </button>
+
+      <button class="video" type="button" data-video="videos/vn-barbershop-visage.mp4" data-poster="assets/posters/vn-barbershop-visage.jpg" data-titre="VN Barbershop × Visage : concert" aria-label="Lire la vidéo : VN Barbershop et Visage, concert">
+        <img class="poster" src="assets/posters/vn-barbershop-visage.jpg" alt="" loading="lazy">
+        <span class="lecture-icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l15 8-15 8z"/></svg></span>
+        <span class="duree">0:23</span>
+        <span class="meta"><span class="etiquette">Concert</span><strong>VN Barbershop × Visage</strong><small>Live rap et univers de marque</small></span>
+      </button>
+
+      <button class="video" type="button" data-video="videos/nouna-tours-vodun-days.mp4" data-poster="assets/posters/nouna-tours-vodun-days.jpg" data-titre="Nouna Tours : visite guidée à Porto-Novo, place Abessan" aria-label="Lire la vidéo : Nouna Tours, visite guidée à Porto-Novo, place Abessan">
+        <img class="poster" src="assets/posters/nouna-tours-vodun-days.jpg" alt="" loading="lazy">
+        <span class="lecture-icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l15 8-15 8z"/></svg></span>
+        <span class="duree">0:29</span>
+        <span class="meta"><span class="etiquette">Tourisme</span><strong>Nouna Tours · Visite guidée</strong><small>Porto-Novo, place Abessan</small></span>
+      </button>
+
+      <button class="video" type="button" data-video="videos/visite-ganvie.mp4" data-poster="assets/posters/visite-ganvie.jpg" data-titre="Visite de Ganvié" aria-label="Lire la vidéo : Visite de Ganvié">
+        <img class="poster" src="assets/posters/visite-ganvie.jpg" alt="" loading="lazy">
+        <span class="lecture-icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l15 8-15 8z"/></svg></span>
+        <span class="duree">1:02</span>
+        <span class="meta"><span class="etiquette">Tourisme</span><strong>Visite de Ganvié</strong><small>Virée en pirogue sur la cité lacustre</small></span>
+      </button>
+
+      <button class="video" type="button" data-video="videos/fitab-demi-finale-manzor.mp4" data-poster="assets/posters/fitab-demi-finale-manzor.jpg" data-titre="FITAB : demi-finale Manzor" aria-label="Lire la vidéo : FITAB, demi-finale Manzor">
+        <img class="poster" src="assets/posters/fitab-demi-finale-manzor.jpg" alt="" loading="lazy">
+        <span class="lecture-icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l15 8-15 8z"/></svg></span>
+        <span class="duree">1:18</span>
+        <span class="meta"><span class="etiquette">FITAB</span><strong>Demi-finale Manzor</strong><small>Talents du Bénin sur scène</small></span>
+      </button>
+
+      <button class="video" type="button" data-video="videos/fitab-finale-live.mp4" data-poster="assets/posters/fitab-finale-live.jpg" data-titre="FITAB : la finale en live" aria-label="Lire la vidéo : FITAB, la finale en live">
+        <img class="poster" src="assets/posters/fitab-finale-live.jpg" alt="" loading="lazy">
+        <span class="lecture-icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l15 8-15 8z"/></svg></span>
+        <span class="duree">0:35</span>
+        <span class="meta"><span class="etiquette">FITAB</span><strong>La finale en live</strong><small>Teaser de la grande finale</small></span>
+      </button>
+
+      <button class="video" type="button" data-video="videos/gaani-rituel-2026.mp4" data-poster="assets/posters/gaani-rituel-2026.jpg" data-titre="Gaani 2026 : le rituel" aria-label="Lire la vidéo : Gaani 2026, le rituel">
+        <img class="poster" src="assets/posters/gaani-rituel-2026.jpg" alt="" loading="lazy">
+        <span class="lecture-icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l15 8-15 8z"/></svg></span>
+        <span class="duree">0:43</span>
+        <span class="meta"><span class="etiquette">Gaani</span><strong>Le rituel</strong><small>Les notables et la célébration à Nikki</small></span>
+      </button>
+
+      <button class="video" type="button" data-video="videos/epee-plume-1.mp4" data-poster="assets/posters/epee-plume-1.jpg" data-titre="De l'épée à la plume : conférence, partie 1" aria-label="Lire la vidéo : De l'épée à la plume, conférence, partie 1">
+        <img class="poster" src="assets/posters/epee-plume-1.jpg" alt="" loading="lazy">
+        <span class="lecture-icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l15 8-15 8z"/></svg></span>
+        <span class="duree">0:36</span>
+        <span class="meta"><span class="etiquette">Conférence</span><strong>De l'épée à la plume</strong><small>Partie 1</small></span>
+      </button>
+
+      <button class="video" type="button" data-video="videos/epee-plume-2.mp4" data-poster="assets/posters/epee-plume-2.jpg" data-titre="De l'épée à la plume : conférence, partie 2" aria-label="Lire la vidéo : De l'épée à la plume, conférence, partie 2">
+        <img class="poster" src="assets/posters/epee-plume-2.jpg" alt="" loading="lazy">
+        <span class="lecture-icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l15 8-15 8z"/></svg></span>
+        <span class="duree">0:34</span>
+        <span class="meta"><span class="etiquette">Conférence</span><strong>De l'épée à la plume</strong><small>Partie 2</small></span>
+      </button>
+
+      <button class="video" type="button" data-video="videos/epee-plume-recap-amazone.mp4" data-poster="assets/posters/epee-plume-recap-amazone.jpg" data-titre="De l'épée à la plume : aftermovie" aria-label="Lire la vidéo : De l'épée à la plume, aftermovie">
+        <img class="poster" src="assets/posters/epee-plume-recap-amazone.jpg" alt="" loading="lazy">
+        <span class="lecture-icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l15 8-15 8z"/></svg></span>
+        <span class="duree">1:00</span>
+        <span class="meta"><span class="etiquette">Aftermovie</span><strong>De l'épée à la plume</strong><small>Le recap de la rencontre</small></span>
+      </button>
+
+      <button class="video" type="button" data-video="videos/weloveya-le-temoin.mp4" data-poster="assets/posters/weloveya-le-temoin.jpg" data-titre="WeLovEya : Le Témoin" aria-label="Lire la vidéo : WeLovEya, Le Témoin">
+        <img class="poster" src="assets/posters/weloveya-le-temoin.jpg" alt="" loading="lazy">
+        <span class="lecture-icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l15 8-15 8z"/></svg></span>
+        <span class="duree">0:45</span>
+        <span class="meta"><span class="etiquette">Événement</span><strong>WeLovEya · Le Témoin</strong><small>Couverture du festival</small></span>
+      </button>
+
+      <button class="video" type="button" data-video="videos/weloveya-conference.mp4" data-poster="assets/posters/weloveya-conference.jpg" data-titre="WeLovEya : la conférence" aria-label="Lire la vidéo : WeLovEya, la conférence">
+        <img class="poster" src="assets/posters/weloveya-conference.jpg" alt="" loading="lazy">
+        <span class="lecture-icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l15 8-15 8z"/></svg></span>
+        <span class="duree">0:45</span>
+        <span class="meta"><span class="etiquette">Événement</span><strong>WeLovEya · Conférence</strong><small>Temps forts et billetterie</small></span>
+      </button>
+
+      <a class="video-cta" href="#contact">
+        <span class="etiquette">Votre projet</span>
+        <strong>Une vidéo<br>à <em>produire ?</em></strong>
+        <p>Festival, marque, concert ou documentaire : parlons de votre idée, de votre format et de vos objectifs.</p>
+        <span class="video-cta-lien">Discutons-en →</span>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== REFERENCES ===== -->
+<section id="references">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">Références</div>
+      <h2 class="titre">Ils m'ont fait <span>confiance</span></h2>
+      <p>Festivals, médias, agences et marques : j'ai eu la chance de travailler avec eux.</p>
+    </div>
+    <div class="logos">
+      <div class="logo-carte"><img src="assets/logo-fica.png" alt="FICA Segan"></div>
+      <div class="logo-carte"><img src="assets/logo-gaani.png" alt="Gaani"></div>
+      <div class="logo-carte"><img src="assets/logo-beninnews.png" alt="Benin News"></div>
+      <div class="logo-carte"><img src="assets/logo-nouna.png" alt="Nouna Tours"></div>
+      <div class="logo-carte"><img src="assets/logo-emerging.png" alt="Emerging Community"></div>
+      <div class="logo-carte"><img src="assets/logo-fitab.png" alt="FITAB"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== EVENEMENTS ===== -->
+<div class="evenements" style="background:transparent;margin-top:-30px;border-top:0">
+  <div class="wrap">
+    <div class="ev-titre">Festivals &amp; événements couverts</div>
+    <div class="ev-liste">
+      <span>Vodun Days</span><span>Festival des Masques</span><span>Hunwê</span><span>FICA Segan</span><span>Gaani</span><span>FINAB</span><span>FITAB</span><span>Sin'Art</span><span>Benin News</span>
+    </div>
+  </div>
+</div>
+
+<!-- ===== A PROPOS ===== -->
+<section id="apropos">
+  <div class="wrap">
+    <div class="apropos-grille">
+      <div class="mosaique">
+        <div class="photo1"><img src="assets/portrait-bw.jpg" alt="Portrait de Belgarde V. Matche"></div>
+        <div class="photo2"><img src="assets/portrait-camera.jpg" alt="Belgarde V. Matche avec son appareil photo"></div>
+      </div>
+      <div class="apropos-txt">
+        <div class="kicker">À propos</div>
+        <h2 class="titre">Autodidacte, passionné, <span>sur le terrain.</span></h2>
+        <p><strong>Je documente la culture béninoise depuis le terrain.</strong> En un an, plus de 300 vidéos produites et une présence sur les plus grands événements du pays : Vodun Days, Festival des Masques, FINAB, Hunwê, Gaani et bien d'autres.</p>
+        <p>Je suis aussi le fondateur de <strong>FindSuff</strong>, agence de communication 360° basée à Porto-Novo, avec qui j'accompagne entreprises, médias et institutions.</p>
+        <p class="citation">Mon travail, c'est mettre en lumière ce qui mérite d'être vu. <em>Révéler. Valoriser. Rayonner.</em></p>
+        <div class="faits">
+          <span><b>Vidéaste</b> &amp; community manager</span>
+          <span>Créateur de contenu culturel</span>
+          <span>Fondateur de <b>FindSuff</b></span>
+          <span>Porto-Novo, Bénin</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SERVICES ===== -->
+<section id="services" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">Savoir-faire</div>
+      <h2 class="titre">Ce que je <span>peux faire</span></h2>
+    </div>
+    <div class="services-grille">
+      <article class="service">
+        <span class="num">01</span>
+        <h3>Couverture événementielle</h3>
+        <p>Avant, pendant, après : annonces, live, reels le jour même, aftermovie et galeries.</p>
+      </article>
+      <article class="service">
+        <span class="num">02</span>
+        <h3>Vidéos &amp; reportages</h3>
+        <p>Vidéos courtes, formats verticaux, reportages et documentaires culturels.</p>
+      </article>
+      <article class="service">
+        <span class="num">03</span>
+        <h3>Réseaux sociaux</h3>
+        <p>Gestion de vos pages : ligne éditoriale, publication, animation de la communauté, bilan.</p>
+      </article>
+      <article class="service">
+        <span class="num">04</span>
+        <h3>Stratégie de contenu</h3>
+        <p>Quoi dire, à qui, sur quel réseau et à quel rythme pour faire grandir votre audience.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== AUDIENCE ===== -->
+<div class="audience">
+  <div class="wrap" style="padding-top:84px;padding-bottom:84px">
+    <div class="sec-head">
+      <div class="kicker">Audience</div>
+      <h2 class="titre">Une communauté <span>qui suit</span></h2>
+    </div>
+    <div class="aud-grille">
+      <div class="reseau acc">
+        <span class="nom">TikTok</span>
+        <b>35K</b>
+        <small>abonnés</small>
+      </div>
+      <div class="reseau">
+        <span class="nom">Facebook</span>
+        <b>25K</b>
+        <small>abonnés</small>
+      </div>
+      <div class="reseau">
+        <span class="nom">Instagram</span>
+        <b>440</b>
+        <small>abonnés</small>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== TEMOIGNAGES ===== -->
+<section id="temoignages">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">Témoignages</div>
+      <h2 class="titre">Ce qu'ils <span>en disent</span></h2>
+    </div>
+    <div class="temoins">
+      <article class="temoin">
+        <div>
+          <span class="guill">“</span>
+          <blockquote>
+            <p>J'ai profité de l'offre découverte pour lancer une collaboration. Je suis satisfaite de l'analyse de la situation, de la compréhension très professionnelle des besoins... Ce qui nous a amenés naturellement à prolonger notre collaboration pour un mois, et plus...</p>
+          </blockquote>
+        </div>
+        <div class="auteur"><b>Aimée Kloukpo</b><span>Cliente · Couverture de l'événement Hunwê 2026</span></div>
+      </article>
+      <article class="temoin">
+        <div>
+          <span class="guill">“</span>
+          <blockquote>
+            <p>Wao, j'ai été séduit tout simplement.</p>
+            <p>Je suis vraiment impressionné par ce que j'ai vu. Je crois que nous allons faire beaucoup de choses ensemble.</p>
+          </blockquote>
+        </div>
+        <div class="auteur"><b>Abbas Titlola</b><span>Responsable de Benin News</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TARIFS ===== -->
+<section id="tarifs" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">Prestations</div>
+      <h2 class="titre">Tarifs <span>indicatifs</span></h2>
+      <p>Des prestations pour les événements, les médias et les marques. Chaque projet est étudié selon le format et la durée.</p>
+    </div>
+    <div class="tarifs-grille">
+      <div class="tarif"><h3>Couverture libre</h3><div><b>200 000<i>FCFA</i></b></div></div>
+      <div class="tarif"><h3>Couverture imposée</h3><div><b>20 000<i>FCFA / vidéo</i></b></div></div>
+      <div class="tarif"><h3>Plis de 10 vidéos</h3><div><b>15 000<i>FCFA / vidéo</i></b></div></div>
+      <div class="tarif"><h3>Vidéo court</h3><div><b>20 000<i>FCFA</i></b></div></div>
+      <div class="tarif"><h3>Vidéo de plus de 1 min 30</h3><div><b>30 000<i>FCFA</i></b></div></div>
+      <div class="tarif"><h3>Reportage</h3><div><b>45 000<i>FCFA</i></b></div></div>
+    </div>
+    <div class="tarifs-grille" style="grid-template-columns:1fr;margin-top:20px">
+      <div class="tarif discute"><h3>Autre projet</h3><div><b>Ouvert à discussion</b><small>Parlons de votre idée, de votre format et de vos objectifs.</small></div></div>
+    </div>
+    <p class="note">Tarifs indicatifs en FCFA, hors frais de déplacement le cas échéant. Un devis précis vous est proposé après échange.</p>
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section class="contact" id="contact" style="padding-bottom:0">
+  <div class="wrap">
+    <div class="contact-boite">
+      <div>
+        <div class="kicker">Contact</div>
+        <h2>Travaillons <span>ensemble.</span></h2>
+        <p class="intro">Un festival à couvrir, une marque à faire connaître, une page à animer ? Écrivez-moi, je réponds rapidement.</p>
+        <div class="contact-actions">
+          <a class="btn" href="mailto:vitalmatche@gmail.com">Écrire un message</a>
+          <a class="btn ghost" href="tel:+2290190081878">Appeler</a>
+        </div>
+      </div>
+      <div class="contact-infos">
+        <div class="info"><b>Email</b><a href="mailto:vitalmatche@gmail.com">vitalmatche@gmail.com</a></div>
+        <div class="info"><b>Téléphone</b><a href="tel:+2290190081878">01 90 08 18 78</a><br><a href="tel:+2290160605015">01 60 60 50 15</a></div>
+        <div class="info"><b>Réseaux sociaux</b><span>@belgardevmatche</span></div>
+        <div class="info"><b>Localisation</b><span>Porto-Novo, Bénin</span></div>
+      </div>
+    </div>
+    <div class="pied">
+      <span>© 2026 Belgarde V. Matche · Vidéaste &amp; créateur de contenu culturel</span>
+      <span><a href="https://instagram.com/belgardevmatche" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.tiktok.com/@belgardevmatche" target="_blank" rel="noopener">TikTok</a> · <a href="https://facebook.com/belgardevmatche" target="_blank" rel="noopener">Facebook</a></span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== LECTEUR ===== -->
+<div class="lecture" id="lecture" aria-hidden="true">
+  <div class="lecture-fond" data-fermer></div>
+  <div class="lecture-boite" id="lecture-boite" role="dialog" aria-modal="true" aria-label="Lecture de la vidéo">
+    <button class="lecture-fermer" type="button" data-fermer aria-label="Fermer la lecture">✕</button>
+    <video id="lecture-video" controls playsinline preload="metadata"></video>
+    <div class="lecture-titre" id="lecture-titre"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var lecture = document.getElementById('lecture');
+  var boite = document.getElementById('lecture-boite');
+  var video = document.getElementById('lecture-video');
+  var titre = document.getElementById('lecture-titre');
+  var dernierFocus = null;
+
+  function arreter(){
+    if(!lecture.classList.contains('ouvert')) return;
+    video.pause();
+    video.removeAttribute('src');
+    video.removeAttribute('poster');
+    video.load();
+    lecture.classList.remove('ouvert');
+    lecture.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('lecture-ouverte');
+    if(dernierFocus && dernierFocus.focus) dernierFocus.focus();
+  }
+
+  function ouvrir(source, nom, poster, format){
+    dernierFocus = document.activeElement;
+    boite.classList.toggle('large', format === 'large');
+    titre.textContent = nom || '';
+    video.setAttribute('poster', poster || '');
+    video.setAttribute('src', source);
+    lecture.classList.add('ouvert');
+    lecture.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('lecture-ouverte');
+    var promesse = video.play();
+    if(promesse && promesse.catch) promesse.catch(function(){});
+    var bouton = lecture.querySelector('.lecture-fermer');
+    if(bouton) bouton.focus();
+  }
+
+  var declencheurs = document.querySelectorAll('[data-video]');
+  for(var i = 0; i < declencheurs.length; i++){
+    declencheurs[i].addEventListener('click', function(ev){
+      ev.preventDefault();
+      ouvrir(this.getAttribute('data-video'), this.getAttribute('data-titre'),
+             this.getAttribute('data-poster'), this.getAttribute('data-format'));
+    });
+  }
+
+  lecture.addEventListener('click', function(ev){
+    if(ev.target && ev.target.hasAttribute('data-fermer')) arreter();
+  });
+  document.addEventListener('keydown', function(ev){
+    if(ev.key === 'Escape') arreter();
+  });
+  video.addEventListener('ended', function(){
+    // on laisse la dernière image et les contrôles pour permettre de rejouer
+  });
+})();
+</script>
+
+</body>
+</html>
