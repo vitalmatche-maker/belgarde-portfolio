@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@0;1&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   /* Palette derivee du logo : orange #e84820 et beige creme du logotype */
@@ -33,7 +33,6 @@
   --ombre1:0 1px 2px rgba(18,17,16,.06);
   --ombre2:0 3px 6px rgba(18,17,16,.05);
   --ombre3:0 12px 28px rgba(18,17,16,.08);
-  --serif:'Instrument Serif',Georgia,'Times New Roman',serif;
   --display:'Anton',Impact,'Arial Narrow',sans-serif;
   --texte:'Poppins',system-ui,sans-serif;
 }
@@ -112,7 +111,7 @@ h2.titre span{color:var(--orange)}
 .projet:hover .num,.service:hover .num{color:var(--orange-fonce)}
 .projet .num{grid-area:num;align-self:start;padding-top:12px;font-size:13px;transition:color .2s;font-weight:600;letter-spacing:.05em;color:var(--gris);font-variant-numeric:tabular-nums}
 .projet .txt{grid-area:txt;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
-.projet h3{font-family:var(--serif);font-weight:400;font-size:clamp(30px,2.6vw,40px);line-height:1;color:var(--encre);letter-spacing:0}
+.projet h3{font-family:var(--display);font-weight:400;font-size:clamp(24px,2.2vw,32px);line-height:1.05;letter-spacing:.02em;text-transform:uppercase;color:var(--encre)}
 .projet .tag,.tag{display:inline-block;font-size:13px;font-weight:600;letter-spacing:.01em;background:var(--orange-fonce);color:var(--creme);padding:4px 10px;border-radius:3px;line-height:1.35}
 .projet p{grid-area:desc;font-size:16px;line-height:1.55;color:var(--gris);max-width:38ch}
 .projet p b{color:var(--encre);font-weight:600}
@@ -174,7 +173,7 @@ body.lecture-ouverte{overflow:hidden}
 .evenements{padding:0 0 100px}
 .ev-titre{font-size:15px;font-weight:500;color:var(--gris);margin-bottom:18px}
 .ev-liste{counter-reset:ev;display:grid;grid-template-columns:repeat(3,1fr);column-gap:40px}
-.ev-liste span{counter-increment:ev;display:flex;align-items:baseline;gap:12px;padding:13px 2px;border-bottom:1px solid var(--filet);font-family:var(--serif);font-size:clamp(22px,2vw,29px);line-height:1.1;color:var(--encre)}
+.ev-liste span{counter-increment:ev;display:flex;align-items:baseline;gap:2px 8px;padding:13px 2px;border-bottom:1px solid var(--filet);font-family:var(--display);font-weight:400;font-size:clamp(16.5px,1.6vw,21px);line-height:1.14;letter-spacing:.025em;text-transform:uppercase;color:var(--encre)}
 .ev-liste span::before{content:counter(ev,decimal-leading-zero) ".";font-family:var(--texte);font-weight:600;font-size:13px;letter-spacing:.04em;color:var(--gris);min-width:26px}
 .ev-liste span:nth-child(even){color:var(--orange-fonce)}
 
@@ -188,8 +187,8 @@ body.lecture-ouverte{overflow:hidden}
 .mosaique .photo2 img{width:100%;height:240px;object-fit:cover;object-position:center 25%}
 .apropos-txt p{color:var(--gris);margin-top:18px;font-size:17px;max-width:58ch}
 .apropos-txt p strong{color:var(--encre);font-weight:600}
-.apropos-txt .citation{font-family:var(--serif);font-size:clamp(26px,2.4vw,34px);line-height:1.2;color:var(--encre);margin-top:28px;max-width:24ch}
-.apropos-txt .citation em{font-style:italic;color:var(--orange-fonce)}
+.apropos-txt .citation{font-family:var(--texte);font-weight:500;font-size:clamp(21px,2vw,26px);line-height:1.42;letter-spacing:-.005em;color:var(--encre);margin-top:28px;max-width:28ch}
+.apropos-txt .citation em{font-style:normal;font-weight:600;color:var(--orange-fonce)}
 .faits{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
 .faits span{font-size:14px;font-weight:500;padding:8px 14px;border-radius:4px;background:var(--carte);border:1px solid var(--filet);color:var(--encre2);line-height:1.4}
 .faits span b{color:var(--orange-fonce);font-weight:600}
@@ -200,7 +199,7 @@ body.lecture-ouverte{overflow:hidden}
 .service{display:grid;grid-template-columns:44px minmax(220px,1.05fr) 128px minmax(0,1fr) 168px;grid-template-areas:"num titre tag desc img";gap:24px;align-items:center;padding:20px 8px;border-bottom:1px solid var(--filet);background:transparent;transition:background .25s ease}
 .service:hover{background:var(--carte)}
 .service .num{grid-area:num;align-self:start;padding-top:10px;font-size:13px;font-weight:600;letter-spacing:.05em;color:var(--gris);font-variant-numeric:tabular-nums}
-.service h3{grid-area:titre;font-family:var(--serif);font-weight:400;font-size:clamp(28px,2.4vw,36px);line-height:1.05;color:var(--encre);margin:0}
+.service h3{grid-area:titre;font-family:var(--display);font-weight:400;font-size:clamp(23px,2vw,28px);line-height:1.08;letter-spacing:.02em;text-transform:uppercase;color:var(--encre);margin:0}
 .service .tag{grid-area:tag;justify-self:start;display:inline-block;font-size:13px;font-weight:600;background:var(--orange-fonce);color:var(--creme);padding:4px 10px;border-radius:3px;line-height:1.35}
 .service p{grid-area:desc;font-size:16px;line-height:1.55;color:var(--gris);max-width:40ch}
 .service-img{grid-area:img;margin:0;overflow:hidden;border-radius:4px;aspect-ratio:1/1;background:var(--fond2);box-shadow:var(--ombre1),var(--ombre2),var(--ombre3)}
@@ -222,8 +221,8 @@ body.lecture-ouverte{overflow:hidden}
 /* ---------- TEMOIGNAGES ---------- */
 .temoins{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .temoin{background:var(--carte);border:1px solid var(--filet);border-radius:6px;padding:36px 38px 34px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:var(--ombre1),var(--ombre2)}
-.temoin .guill{font-family:var(--serif);font-size:76px;line-height:.55;color:var(--orange);display:block;margin-bottom:20px}
-.temoin blockquote{font-family:var(--serif);font-size:clamp(21px,1.8vw,26px);line-height:1.32;color:var(--encre)}
+.temoin .guill{font-family:var(--display);font-weight:400;font-size:60px;line-height:.62;color:var(--orange);display:block;margin-bottom:18px}
+.temoin blockquote{font-family:var(--texte);font-size:clamp(17px,1.3vw,18.5px);line-height:1.65;color:var(--encre)}
 .temoin blockquote p+p{margin-top:10px}
 .temoin .auteur{margin-top:26px;padding-top:18px;border-top:1px solid var(--filet)}
 .temoin .auteur b{display:block;font-family:var(--texte);font-size:16px;font-weight:600;color:var(--encre)}
@@ -240,7 +239,7 @@ body.lecture-ouverte{overflow:hidden}
 .tarif b{font-family:var(--display);font-weight:400;font-size:clamp(28px,2.8vw,38px);line-height:1;color:var(--encre);letter-spacing:.01em;font-variant-numeric:tabular-nums;white-space:nowrap}
 .tarif b i{font-style:normal;font-family:var(--texte);font-weight:600;font-size:14px;color:var(--orange-fonce);margin-left:8px;letter-spacing:0;white-space:nowrap}
 .tarif small{display:block;font-size:14.5px;color:var(--gris);margin-top:4px;line-height:1.5}
-.tarif.discute b{font-family:var(--serif);font-weight:400;font-size:clamp(24px,2.2vw,30px);letter-spacing:0}
+.tarif.discute b{font-family:var(--display);font-weight:400;font-size:clamp(20px,1.9vw,26px);text-transform:uppercase;letter-spacing:.02em}
 .note{font-size:15px;color:var(--gris);margin-top:22px;max-width:64ch;line-height:1.6}
 
 /* ---------- CONTACT ---------- */
@@ -373,10 +372,10 @@ body.lecture-ouverte{overflow:hidden}
   section{padding:68px 0}
   h2.titre{font-size:clamp(40px,12.5vw,64px)}
   .projet{grid-template-columns:32px minmax(0,1fr);grid-template-areas:"num txt" "num desc" "num action" "img img";row-gap:10px}
-  .projet h3{font-size:32px}
+  .projet h3{font-size:23px}
   .projet-img{aspect-ratio:16/9;margin-top:6px}
   .service{grid-template-columns:32px minmax(0,1fr);grid-template-areas:"num titre" "num tag" "num desc" "img img";row-gap:8px}
-  .service h3{font-size:30px}
+  .service h3{font-size:21px}
   .service-img{aspect-ratio:16/9;margin-top:6px}
   .videos-grille{grid-template-columns:repeat(2,1fr);gap:12px}
   .video{border-radius:5px}
@@ -396,14 +395,16 @@ body.lecture-ouverte{overflow:hidden}
   .lecture-boite{width:min(100%,calc((82vh - 70px) * 9 / 16))}
   .lecture-titre{font-size:18px}
   .evenements{padding-bottom:64px}
-  .ev-liste{grid-template-columns:1fr}
-  .ev-liste span{font-size:26px}
+  .ev-liste{grid-template-columns:1fr 1fr;column-gap:16px}
+  .ev-liste span{font-size:clamp(16px,2.4vw,19px);gap:2px 6px;padding:11px 0;line-height:1.2}
+  .ev-liste span::before{font-size:12px;min-width:20px;letter-spacing:.02em}
   .aud-grille{grid-template-columns:1fr}
-  .apropos-txt .citation{font-size:28px}
+  .apropos-txt .citation{font-size:20px;line-height:1.45}
   .mosaique .photo1 img{height:380px}
   .mosaique .photo2 img{height:170px}
   .temoin{padding:28px 24px}
-  .temoin blockquote{font-size:22px}
+  .temoin .guill{font-size:50px}
+  .temoin blockquote{font-size:17px}
   .tarif{grid-template-columns:30px minmax(0,1fr);row-gap:2px;gap:8px 12px;padding:16px 4px}
   .tarif .prix{grid-column:2;justify-self:start;text-align:left}
   .tarif b{font-size:30px}
