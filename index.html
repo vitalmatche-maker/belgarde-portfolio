@@ -5,25 +5,29 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Belgarde V. Matche · Vidéaste &amp; Créateur de contenu culturel</title>
 <meta name="description" content="Belgarde V. Matche, vidéaste et créateur de contenu culturel à Porto-Novo. Couverture d'événements, vidéos, reportages et gestion de réseaux sociaux au Bénin.">
-<meta name="theme-color" content="#ecebe7">
+<meta name="theme-color" content="#e84820">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@0;1&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --fond:#ecebe7;
-  --fond2:#e4e2dc;
-  --carte:#f6f5f1;
-  --blanc:#fbfaf8;
+  /* Palette derivee du logo : orange #e84820 et beige creme du logotype */
+  --fond:#eeece7;
+  --fond2:#e5e2db;
+  --carte:#f7f5f0;
+  --blanc:#fcfbf8;
   --encre:#121110;
   --encre2:#2c2a27;
   --gris:#5f6b7e;
   --gris2:#8a9099;
-  --orange:#e2642a;
-  --orange-fonce:#bf4d19;
-  --orange-pale:#f6dfd2;
-  --orange-doux:#ff9670;
-  --encre-orange:#2a1207;
+  --orange:#e84820;
+  --orange-fonce:#b83614;
+  --orange-pale:#fbe3d8;
+  --orange-doux:#ff9d80;
+  --encre-orange:#2b0e05;
+  --creme:#fff3e9;
   --filet:#d2cfc8;
   --filet-fonce:#b7b3ab;
   --ombre1:0 1px 2px rgba(18,17,16,.06);
@@ -34,25 +38,26 @@
   --texte:'Poppins',system-ui,sans-serif;
 }
 *{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:88px}
+html{scroll-behavior:smooth;scroll-padding-top:100px}
 body{background:var(--fond);color:var(--encre);font-family:var(--texte);font-size:17px;line-height:1.65;font-weight:400;overflow-x:hidden;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 img{display:block;max-width:100%}
 a{color:inherit}
-::selection{background:var(--orange);color:#fff8f0}
+::selection{background:var(--orange);color:var(--creme)}
 :focus-visible{outline:2px solid var(--orange);outline-offset:3px}
 .wrap{max-width:1320px;margin:0 auto;padding:0 48px}
 
 /* ---------- NAV ---------- */
-.nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;gap:24px;height:72px;padding:0 48px;background:rgba(236,235,231,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--filet)}
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;gap:24px;height:84px;padding:0 48px;background:rgba(238,236,231,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--filet)}
 .logo{display:inline-flex;align-items:center;flex:none;text-decoration:none;line-height:0}
-.logo img{display:block;height:48px;width:auto}
+.logo img{display:block;height:58px;width:auto;transition:transform .25s cubic-bezier(.2,.7,.2,1)}
+.logo:hover img{transform:translateY(-1px) scale(1.02)}
 .nav-liens{display:flex;gap:30px;font-size:15px;font-weight:500;color:var(--encre2)}
 .nav-liens a{text-decoration:none;padding:6px 0;transition:color .2s}
 .nav-liens a:hover{color:var(--orange-fonce)}
 .nav-cta{display:inline-flex;align-items:center;height:42px;padding:0 22px;background:var(--encre);color:var(--fond);border-radius:4px;font-size:15px;font-weight:500;line-height:1;text-decoration:none;white-space:nowrap;transition:background .2s,color .2s}
 .nav-cta:hover{background:var(--orange);color:var(--encre-orange)}
 .nav{transition:background .3s ease,box-shadow .3s ease}
-.nav.defilee{background:rgba(236,235,231,.96);box-shadow:0 6px 22px rgba(18,17,16,.08)}
+.nav.defilee{background:rgba(238,236,231,.97);box-shadow:0 6px 22px rgba(18,17,16,.08)}
 .nav-mobile{display:none}
 
 /* ---------- HERO ---------- */
@@ -70,7 +75,7 @@ a{color:inherit}
 .hero-texte{max-width:52ch;font-size:19px;line-height:1.6;color:var(--encre2)}
 .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:10px 26px;background:var(--orange);color:var(--encre-orange);border:1px solid var(--orange);border-radius:4px;font-family:var(--texte);font-size:16px;font-weight:600;line-height:22px;text-decoration:none;cursor:pointer;transition:background .2s,border-color .2s,transform .2s,box-shadow .2s,color .2s}
-.btn:hover{background:var(--orange-fonce);border-color:var(--orange-fonce);color:#fff8f0;transform:translateY(-1px);box-shadow:var(--ombre1),var(--ombre2),var(--ombre3)}
+.btn:hover{background:var(--orange-fonce);border-color:var(--orange-fonce);color:var(--creme);transform:translateY(-1px);box-shadow:var(--ombre1),var(--ombre2),var(--ombre3)}
 .btn.ghost{background:transparent;color:var(--encre);border-color:var(--filet-fonce)}
 .btn.ghost:hover{border-color:var(--encre);background:var(--encre);color:var(--fond)}
 .hero-dispo{display:block;margin-top:24px;font-size:15px;color:var(--gris);line-height:1.65}
@@ -108,7 +113,7 @@ h2.titre span{color:var(--orange)}
 .projet .num{grid-area:num;align-self:start;padding-top:12px;font-size:13px;transition:color .2s;font-weight:600;letter-spacing:.05em;color:var(--gris);font-variant-numeric:tabular-nums}
 .projet .txt{grid-area:txt;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
 .projet h3{font-family:var(--serif);font-weight:400;font-size:clamp(30px,2.6vw,40px);line-height:1;color:var(--encre);letter-spacing:0}
-.projet .tag,.tag{display:inline-block;font-size:13px;font-weight:500;letter-spacing:.01em;background:var(--orange-pale);color:var(--orange-fonce);padding:4px 10px;border-radius:3px;line-height:1.35}
+.projet .tag,.tag{display:inline-block;font-size:13px;font-weight:600;letter-spacing:.01em;background:var(--orange-fonce);color:var(--creme);padding:4px 10px;border-radius:3px;line-height:1.35}
 .projet p{grid-area:desc;font-size:16px;line-height:1.55;color:var(--gris);max-width:38ch}
 .projet p b{color:var(--encre);font-weight:600}
 .projet-action{grid-area:action;display:flex;align-items:center}
@@ -136,7 +141,7 @@ h2.titre span{color:var(--orange)}
 .video:hover .lecture-icone{transform:translate(-50%,-50%) scale(1.08);background:var(--orange);color:var(--encre-orange)}
 .video .duree{position:absolute;top:12px;right:12px;z-index:2;background:rgba(18,17,16,.78);backdrop-filter:blur(4px);color:#f7f5f1;font-size:13px;font-weight:500;letter-spacing:.02em;padding:3px 9px;border-radius:3px;line-height:1.4}
 .video .meta{position:absolute;left:16px;right:16px;bottom:16px;z-index:2;display:flex;flex-direction:column;align-items:flex-start;gap:6px}
-.video .etiquette{display:inline-block;font-size:12.5px;font-weight:600;letter-spacing:.01em;background:var(--orange-pale);color:var(--orange-fonce);padding:3px 9px;border-radius:3px;line-height:1.4}
+.video .etiquette{display:inline-block;font-size:12.5px;font-weight:600;letter-spacing:.01em;background:var(--orange-fonce);color:var(--creme);padding:3px 9px;border-radius:3px;line-height:1.4}
 .video strong{font-family:var(--display);font-weight:400;font-size:21px;line-height:1.06;letter-spacing:.01em;text-transform:uppercase;color:#f8f6f2}
 .video small{font-size:13.5px;line-height:1.45;color:#d9d5ce;font-weight:400}
 .video-cta{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:10px;aspect-ratio:9/16;border:1px solid var(--encre);border-radius:6px;padding:28px 26px;text-decoration:none;background:radial-gradient(ellipse at 18% 0%,rgba(255,150,112,.24),transparent 60%),var(--encre);box-shadow:var(--ombre1),var(--ombre2);transition:transform .3s ease,box-shadow .3s ease}
@@ -196,7 +201,7 @@ body.lecture-ouverte{overflow:hidden}
 .service:hover{background:var(--carte)}
 .service .num{grid-area:num;align-self:start;padding-top:10px;font-size:13px;font-weight:600;letter-spacing:.05em;color:var(--gris);font-variant-numeric:tabular-nums}
 .service h3{grid-area:titre;font-family:var(--serif);font-weight:400;font-size:clamp(28px,2.4vw,36px);line-height:1.05;color:var(--encre);margin:0}
-.service .tag{grid-area:tag;justify-self:start;display:inline-block;font-size:13px;font-weight:500;background:var(--orange-pale);color:var(--orange-fonce);padding:4px 10px;border-radius:3px;line-height:1.35}
+.service .tag{grid-area:tag;justify-self:start;display:inline-block;font-size:13px;font-weight:600;background:var(--orange-fonce);color:var(--creme);padding:4px 10px;border-radius:3px;line-height:1.35}
 .service p{grid-area:desc;font-size:16px;line-height:1.55;color:var(--gris);max-width:40ch}
 .service-img{grid-area:img;margin:0;overflow:hidden;border-radius:4px;aspect-ratio:1/1;background:var(--fond2);box-shadow:var(--ombre1),var(--ombre2),var(--ombre3)}
 .service-img img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
@@ -255,9 +260,19 @@ body.lecture-ouverte{overflow:hidden}
 .info a{font-size:18px;font-weight:400;color:#f4f1eb;text-decoration:none;line-height:1.55;word-break:break-word;transition:color .2s}
 .info a:hover{color:var(--orange-doux)}
 .info span{font-size:18px;color:#f4f1eb;font-weight:400}
-.pied{padding:30px 0 42px;margin-top:56px;border-top:1px solid var(--filet);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;font-size:14px;color:var(--gris)}
-.pied a{color:var(--encre2);text-decoration:none;font-weight:500}
-.pied a:hover{color:var(--orange-fonce)}
+/* ---------- PIED DE PAGE (marque) ---------- */
+.pied{padding:34px 0 42px;margin-top:56px;border-top:1px solid var(--filet);font-size:14px;color:var(--gris)}
+.pied-haut{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:26px 40px;padding-bottom:28px;border-bottom:1px solid var(--filet)}
+.pied-marque{display:flex;align-items:center;gap:22px}
+.pied-marque img{height:78px;width:auto;flex:none}
+.pied-marque p{font-size:15px;line-height:1.6;color:var(--gris);max-width:36ch}
+.pied-marque p b{color:var(--encre);font-weight:600}
+.pied-liens{display:flex;flex-wrap:wrap;gap:10px 26px;font-size:15px;font-weight:500}
+.pied-liens a{color:var(--encre2);text-decoration:none;transition:color .2s}
+.pied-liens a:hover{color:var(--orange-fonce)}
+.pied-bas{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px 24px;padding-top:20px;font-size:14px;color:var(--gris)}
+.pied-bas a{color:var(--encre2);text-decoration:none;font-weight:500}
+.pied-bas a:hover{color:var(--orange-fonce)}
 
 /* ---------- ANIMATIONS (style Graphic Hunters) ---------- */
 @keyframes gh-monte{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:translateY(0)}}
@@ -309,15 +324,15 @@ body.lecture-ouverte{overflow:hidden}
 }
 @media (max-width:980px){
   .wrap{padding:0 24px}
-  .nav{height:64px;padding:0 24px}
-  .logo img{height:44px}
+  .nav{height:72px;padding:0 24px}
+  .logo img{height:48px}
   .nav-liens,.nav-cta{display:none}
-  .nav-mobile{display:flex;gap:22px;overflow-x:auto;padding:11px 24px;background:rgba(236,235,231,.94);border-bottom:1px solid var(--filet);position:fixed;top:64px;left:0;right:0;z-index:49;scrollbar-width:none;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+  .nav-mobile{display:flex;gap:22px;overflow-x:auto;padding:11px 24px;background:rgba(238,236,231,.95);border-bottom:1px solid var(--filet);position:fixed;top:72px;left:0;right:0;z-index:49;scrollbar-width:none;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
   .nav-mobile::-webkit-scrollbar{display:none}
   .nav-mobile a{text-decoration:none;font-size:14.5px;font-weight:500;color:var(--encre2);white-space:nowrap}
   .nav-mobile a:hover{color:var(--orange-fonce)}
-  html{scroll-padding-top:118px}
-  .hero{padding:136px 0 48px;min-height:0}
+  html{scroll-padding-top:128px}
+  .hero{padding:148px 0 48px;min-height:0}
   .hero-bas{grid-template-columns:1fr;gap:34px}
   .hero-stack{grid-template-columns:repeat(4,1fr);gap:12px}
   .hero-stack figure:nth-child(2),.hero-stack figure:nth-child(4){transform:none}
@@ -345,7 +360,7 @@ body.lecture-ouverte{overflow:hidden}
 }
 @media (max-width:720px){
   body{font-size:16.5px}
-  .hero{padding:128px 0 40px}
+  .hero{padding:138px 0 40px}
   .hero-haut{flex-wrap:wrap;gap:6px 14px;padding-bottom:12px;margin-bottom:22px}
   .hero h1{font-size:clamp(50px,14.2vw,84px);line-height:1.06}
   .hero-texte{font-size:17px}
@@ -397,8 +412,12 @@ body.lecture-ouverte{overflow:hidden}
   .contact h2{font-size:clamp(44px,13vw,64px)}
   .contact-infos{padding-top:24px;gap:16px}
   .info a,.info span{font-size:18px}
-  .pied{justify-content:flex-start;margin-top:44px;padding:26px 0 36px}
-  .pied span:first-child{width:100%}
+  .pied{margin-top:44px;padding:28px 0 36px}
+  .pied-marque{gap:16px;align-items:flex-start}
+  .pied-marque img{height:64px}
+  .pied-marque p{font-size:14px;line-height:1.55}
+  .pied-liens{gap:8px 20px;font-size:14.5px}
+  .pied-bas{padding-top:18px}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
@@ -436,7 +455,7 @@ body.lecture-ouverte{overflow:hidden}
 <header class="hero" id="accueil">
   <div class="wrap">
     <div class="hero-haut">
-      <div class="kicker">Belgarde V. Matche · Vidéaste &amp; créateur de contenu culturel</div>
+      <div class="kicker">Vidéaste &amp; créateur de contenu culturel</div>
       <span class="hero-lieu">Porto-Novo, Bénin</span>
     </div>
     <h1 aria-label="Je filme la culture béninoise.">
@@ -1058,8 +1077,24 @@ body.lecture-ouverte{overflow:hidden}
       </div>
     </div>
     <div class="pied">
-      <span>© 2026 Belgarde V. Matche · Vidéaste &amp; créateur de contenu culturel</span>
-      <span><a href="https://instagram.com/belgardevmatche" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.tiktok.com/@belgardevmatche" target="_blank" rel="noopener">TikTok</a> · <a href="https://facebook.com/belgardevmatche" target="_blank" rel="noopener">Facebook</a></span>
+      <div class="pied-haut">
+        <div class="pied-marque">
+          <img src="assets/logo-belgarde.png" alt="Belgarde V. Matche" width="640" height="342" loading="lazy">
+          <p><b>Vidéaste &amp; créateur de contenu culturel</b><br>Porto-Novo, Bénin</p>
+        </div>
+        <nav class="pied-liens" aria-label="Navigation de pied de page">
+          <a href="#projets">Projets</a>
+          <a href="#videos">Vidéos</a>
+          <a href="#apropos">À propos</a>
+          <a href="#services">Services</a>
+          <a href="#tarifs">Tarifs</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </div>
+      <div class="pied-bas">
+        <span>© 2026 Belgarde V. Matche</span>
+        <span><a href="https://instagram.com/belgardevmatche" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.tiktok.com/@belgardevmatche" target="_blank" rel="noopener">TikTok</a> · <a href="https://facebook.com/belgardevmatche" target="_blank" rel="noopener">Facebook</a></span>
+      </div>
     </div>
   </div>
 </section>
