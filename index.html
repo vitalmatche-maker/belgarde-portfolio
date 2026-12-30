@@ -260,9 +260,10 @@ body.lecture-ouverte{overflow:hidden}
 .info a:hover{color:var(--orange-doux)}
 .info span{font-size:18px;color:#f4f1eb;font-weight:400}
 /* image « Travaillons ensemble » cliquable (mailto) */
-.contact-image{display:block;max-width:600px;margin:2px 0 4px;border-radius:12px;line-height:0;text-decoration:none;box-shadow:0 14px 32px rgba(0,0,0,.38);transition:transform .25s ease,box-shadow .25s ease}
-.contact-image img{display:block;width:100%;height:auto;border-radius:12px}
-.contact-image:hover{transform:translateY(-3px) rotate(-.5deg);box-shadow:0 20px 44px rgba(0,0,0,.48)}
+.contact-image{display:block;max-width:600px;margin:2px 0 4px;line-height:0;text-decoration:none;transition:transform .25s ease}
+.contact-image img{display:block;width:100%;height:auto;filter:drop-shadow(0 16px 26px rgba(0,0,0,.45));transition:filter .25s ease}
+.contact-image:hover{transform:translateY(-3px) rotate(-.5deg)}
+.contact-image:hover img{filter:drop-shadow(0 22px 34px rgba(0,0,0,.55))}
 .contact-image:focus-visible{outline:2px solid var(--orange-doux);outline-offset:4px}
 /* icones des reseaux sociaux dans le bloc contact */
 .info .reseaux{display:flex;flex-wrap:wrap;gap:12px 14px;margin-top:8px}
@@ -428,8 +429,7 @@ body.lecture-ouverte{overflow:hidden}
   .contact-boite{padding:34px 24px 32px;border-radius:8px}
   .contact .intro{font-size:16px}
   .contact h2{font-size:clamp(44px,13vw,64px)}
-  .contact-image{max-width:100%;border-radius:10px}
-  .contact-image img{border-radius:10px}
+  .contact-image{max-width:100%}
   .contact-infos{padding-top:24px;gap:16px}
   .info a,.info span{font-size:18px}
   .info a.reseau-lien,.info a.reseau-lien span{font-size:13.5px}
@@ -576,14 +576,14 @@ body.lecture-ouverte{overflow:hidden}
       <article class="projet">
         <span class="num">05.</span>
         <div class="txt">
-          <h3>Ganvié</h3>
+          <h3>Terre d'Ether</h3>
           <span class="tag">Documentaire</span>
         </div>
-        <p>La Venise de l'Afrique · Réalisation et montage</p>
+        <p>Immersion au cœur des plantes et des savoirs</p>
         <div class="projet-action">
           <button class="lire-projet" type="button" data-video="videos/terre-dether-documentaire.mp4" data-poster="assets/posters/terre-dether-documentaire.jpg" data-titre="Terre d'Ether : documentaire" data-format="large"><span>▶</span>Voir la vidéo</button>
         </div>
-        <figure class="projet-img"><img src="assets/ganvie.jpg" alt="Ganvié, la Venise de l'Afrique" loading="lazy"></figure>
+        <figure class="projet-img"><img src="assets/terre-dether.jpg" alt="Terre d'Ether, documentaire dans les champs" loading="lazy"></figure>
       </article>
     </div>
     <a class="plus" href="#contact">Un projet en tête ? Parlons-en →</a>
