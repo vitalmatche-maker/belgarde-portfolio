@@ -44,13 +44,15 @@ a{color:inherit}
 
 /* ---------- NAV ---------- */
 .nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;gap:24px;height:72px;padding:0 48px;background:rgba(236,235,231,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--filet)}
-.logo{font-family:var(--display);font-weight:400;font-size:23px;letter-spacing:.03em;text-transform:uppercase;text-decoration:none;white-space:nowrap;color:var(--encre);line-height:1}
-.logo span{color:var(--orange)}
+.logo{display:inline-flex;align-items:center;flex:none;text-decoration:none;line-height:0}
+.logo img{display:block;height:48px;width:auto}
 .nav-liens{display:flex;gap:30px;font-size:15px;font-weight:500;color:var(--encre2)}
 .nav-liens a{text-decoration:none;padding:6px 0;transition:color .2s}
 .nav-liens a:hover{color:var(--orange-fonce)}
 .nav-cta{display:inline-flex;align-items:center;height:42px;padding:0 22px;background:var(--encre);color:var(--fond);border-radius:4px;font-size:15px;font-weight:500;line-height:1;text-decoration:none;white-space:nowrap;transition:background .2s,color .2s}
 .nav-cta:hover{background:var(--orange);color:var(--encre-orange)}
+.nav{transition:background .3s ease,box-shadow .3s ease}
+.nav.defilee{background:rgba(236,235,231,.96);box-shadow:0 6px 22px rgba(18,17,16,.08)}
 .nav-mobile{display:none}
 
 /* ---------- HERO ---------- */
@@ -62,6 +64,8 @@ a{color:inherit}
 .hero-lieu{font-size:14px;font-weight:500;color:var(--gris);white-space:nowrap}
 .hero h1{font-family:var(--display);font-weight:400;font-size:clamp(60px,10.2vw,158px);line-height:1.06;letter-spacing:.002em;text-transform:uppercase;color:var(--encre)}
 .hero h1 em{font-style:normal;color:var(--encre)}
+.hero h1 .l{display:block;overflow:hidden;padding:.1em .05em 0 0;margin:-.1em -.05em 0 0}
+.hero h1 .l>span{display:block}
 .hero-bas{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:56px;align-items:end;margin-top:34px}
 .hero-texte{max-width:52ch;font-size:19px;line-height:1.6;color:var(--encre2)}
 .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
@@ -75,8 +79,8 @@ a{color:inherit}
 .hero-stack{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
 .hero-stack figure{position:relative;overflow:hidden;border-radius:4px;background:var(--fond2);box-shadow:var(--ombre1),var(--ombre2),var(--ombre3);aspect-ratio:1/1}
 .hero-stack figure:nth-child(2),.hero-stack figure:nth-child(4){transform:translateY(22px)}
-.hero-stack img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
-.hero-stack figure:hover img{transform:scale(1.05)}
+.hero-stack img{width:100%;height:100%;object-fit:cover;transform:translate3d(var(--mx,0px),var(--my,0px),0) scale(var(--echelle,1));transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.hero-stack figure:hover img{--echelle:1.05}
 .hero-stack-note{grid-column:1/-1;margin-top:30px;font-size:13px;color:var(--gris);text-align:right;letter-spacing:.01em}
 
 /* ---------- CHIFFRES ---------- */
@@ -255,6 +259,45 @@ body.lecture-ouverte{overflow:hidden}
 .pied a{color:var(--encre2);text-decoration:none;font-weight:500}
 .pied a:hover{color:var(--orange-fonce)}
 
+/* ---------- ANIMATIONS (style Graphic Hunters) ---------- */
+@keyframes gh-monte{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:translateY(0)}}
+@keyframes gh-ligne{from{transform:translateY(112%)}to{transform:translateY(0)}}
+@keyframes gh-voile{from{opacity:0;clip-path:inset(0 0 100% 0)}to{opacity:1;clip-path:inset(-40px -40px -40px -40px)}}
+@keyframes gh-pose{from{opacity:0;transform:scale(1.16)}to{opacity:1;transform:scale(1)}}
+@keyframes gh-descente{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:translateY(0)}}
+
+.anim .nav{animation:gh-descente .7s cubic-bezier(.2,.7,.2,1) backwards}
+.anim .hero-haut{animation:gh-monte .8s cubic-bezier(.2,.7,.2,1) .05s backwards}
+.anim .hero h1 .l>span{animation:gh-ligne 1s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--i,0) * 110ms + 140ms)}
+.anim .hero-intro>*{animation:gh-monte .9s cubic-bezier(.2,.7,.2,1) backwards}
+.anim .hero-intro>*:nth-child(1){animation-delay:.42s}
+.anim .hero-intro>*:nth-child(2){animation-delay:.54s}
+.anim .hero-intro>*:nth-child(3){animation-delay:.66s}
+.anim .hero-stack figure{animation:gh-voile .95s cubic-bezier(.2,.7,.2,1) backwards}
+.anim .hero-stack figure:nth-child(1){animation-delay:.3s}
+.anim .hero-stack figure:nth-child(2){animation-delay:.4s}
+.anim .hero-stack figure:nth-child(3){animation-delay:.5s}
+.anim .hero-stack figure:nth-child(4){animation-delay:.6s}
+.anim .hero-stack img{animation:gh-pose 1.15s cubic-bezier(.2,.7,.2,1) backwards}
+.anim .hero-stack figure:nth-child(1) img{animation-delay:.36s}
+.anim .hero-stack figure:nth-child(2) img{animation-delay:.46s}
+.anim .hero-stack figure:nth-child(3) img{animation-delay:.56s}
+.anim .hero-stack figure:nth-child(4) img{animation-delay:.66s}
+.anim .hero-stack-note{animation:gh-monte .8s cubic-bezier(.2,.7,.2,1) .78s backwards}
+
+/* lignes qui se deplient au scroll pour reveler la carte */
+.anim.prete .projet:not(.ouverte),.anim.prete .service:not(.ouverte),.anim.prete .tarif:not(.ouverte){max-height:112px;overflow:hidden}
+.anim.prete .projet .tag,.anim.prete .projet p,.anim.prete .projet .projet-action,.anim.prete .projet .projet-img,
+.anim.prete .service .tag,.anim.prete .service p,.anim.prete .service .service-img,
+.anim.prete .tarif .prix{transition:opacity .55s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.anim.prete .projet:not(.ouverte) .tag,.anim.prete .projet:not(.ouverte) p,.anim.prete .projet:not(.ouverte) .projet-action,
+.anim.prete .service:not(.ouverte) .tag,.anim.prete .service:not(.ouverte) p,
+.anim.prete .tarif:not(.ouverte) .prix{opacity:0;transform:translateY(16px)}
+.anim.prete .projet:not(.ouverte) .projet-img,.anim.prete .service:not(.ouverte) .service-img{opacity:0;transform:translateY(18px) scale(.94)}
+.anim.prete .projet.ouverte .projet-img,.anim.prete .service.ouverte .service-img{transition-delay:calc(var(--dl,0ms) + 110ms)}
+.anim.prete .projet.ouverte p,.anim.prete .service.ouverte p,.anim.prete .tarif.ouverte .prix{transition-delay:calc(var(--dl,0ms) + 120ms)}
+.anim.prete .projet.ouverte .projet-action,.anim.prete .projet.ouverte .tag,.anim.prete .service.ouverte .tag{transition-delay:calc(var(--dl,0ms) + 180ms)}
+
 /* ---------- RESPONSIVE ---------- */
 @media (max-width:1180px){
   .projet{grid-template-columns:40px minmax(0,1fr) 172px;grid-template-areas:"num txt img" "num desc img" "num action img";row-gap:10px;align-items:start}
@@ -267,6 +310,7 @@ body.lecture-ouverte{overflow:hidden}
 @media (max-width:980px){
   .wrap{padding:0 24px}
   .nav{height:64px;padding:0 24px}
+  .logo img{height:44px}
   .nav-liens,.nav-cta{display:none}
   .nav-mobile{display:flex;gap:22px;overflow-x:auto;padding:11px 24px;background:rgba(236,235,231,.94);border-bottom:1px solid var(--filet);position:fixed;top:64px;left:0;right:0;z-index:49;scrollbar-width:none;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
   .nav-mobile::-webkit-scrollbar{display:none}
@@ -358,13 +402,18 @@ body.lecture-ouverte{overflow:hidden}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .anim.prete .projet,.anim.prete .service,.anim.prete .tarif{max-height:none!important;height:auto!important;overflow:visible!important}
+  .anim.prete .projet .tag,.anim.prete .projet p,.anim.prete .projet .projet-action,.anim.prete .projet .projet-img,
+  .anim.prete .service .tag,.anim.prete .service p,.anim.prete .service .service-img,
+  .anim.prete .tarif .prix{opacity:1!important;transform:none!important}
 }
 </style>
+<script>if(window.matchMedia&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('anim');</script>
 </head>
 <body>
 
 <header class="nav">
-  <a class="logo" href="#accueil">Belgarde <span>V. Matche</span></a>
+  <a class="logo" href="#accueil" aria-label="Belgarde V. Matche, accueil"><img src="assets/logo-belgarde.png" alt="Belgarde V. Matche"></a>
   <nav class="nav-liens" aria-label="Navigation principale">
     <a href="#projets">Projets</a>
     <a href="#videos">Vidéos</a>
@@ -390,7 +439,11 @@ body.lecture-ouverte{overflow:hidden}
       <div class="kicker">Belgarde V. Matche · Vidéaste &amp; créateur de contenu culturel</div>
       <span class="hero-lieu">Porto-Novo, Bénin</span>
     </div>
-    <h1>Je filme<br><em>la culture</em><br>béninoise.</h1>
+    <h1 aria-label="Je filme la culture béninoise.">
+      <span class="l" style="--i:0"><span>Je filme</span></span>
+      <span class="l" style="--i:1"><span><em>la culture</em></span></span>
+      <span class="l" style="--i:2"><span>béninoise.</span></span>
+    </h1>
     <div class="hero-bas">
       <div class="hero-intro">
         <p class="hero-texte">Vidéaste et community manager à Porto-Novo. Je couvre les plus grands événements du Bénin, de l&#x27;annonce jusqu&#x27;à la dernière vidéo publiée.</p>
@@ -443,14 +496,14 @@ body.lecture-ouverte{overflow:hidden}
       <article class="projet">
         <span class="num">02.</span>
         <div class="txt">
-          <h3>Façade Segan</h3>
+          <h3>FICA Segan</h3>
           <span class="tag">FICA Segan 2026</span>
         </div>
         <p>Couverture du festival à Dangbo · <b>7&#8239;000 réactions</b></p>
         <div class="projet-action">
           <button class="lire-projet" type="button" data-video="videos/fica-segan-2026.mp4" data-poster="assets/posters/fica-segan-2026.jpg" data-titre="FICA Segan 2026 : costumes et coulisses" data-format="vertical"><span>▶</span>Voir la vidéo</button>
         </div>
-        <figure class="projet-img"><img src="assets/fica.jpg" alt="Façade Segan, FICA Segan 2026" loading="lazy"></figure>
+        <figure class="projet-img"><img src="assets/fica.jpg" alt="FICA Segan 2026" loading="lazy"></figure>
       </article>
 
       <article class="projet">
@@ -1077,5 +1130,181 @@ body.lecture-ouverte{overflow:hidden}
 })();
 </script>
 
+<script id="anim-gh">
+(function(){
+  var html = document.documentElement;
+  var reduit = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!html.classList.contains('anim') || reduit) return;
+  if(!('IntersectionObserver' in window) || !document.body || !document.body.animate) return;
+
+  /* ---------- apparitions douces au scroll (WAAPI, sans toucher aux styles de survol) ---------- */
+  function reveler(el, delai, distance){
+    var d = distance || 24;
+    el.style.opacity = '';
+    var anim = el.animate(
+      [{opacity: 0, transform: 'translate3d(0,' + d + 'px,0)'},
+       {opacity: 1, transform: 'translate3d(0,0,0)'}],
+      {duration: 720, delay: delai || 0, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards'});
+    anim.onfinish = function(){ try{ anim.cancel(); }catch(e){} };
+  }
+
+  var obsReveal = new IntersectionObserver(function(entries){
+    var n = 0;
+    entries.forEach(function(e){
+      if(!e.isIntersecting) return;
+      var d = Math.min(n, 7) * 65;
+      n++;
+      reveler(e.target, d);
+      obsReveal.unobserve(e.target);
+    });
+  }, {rootMargin: '0px 0px -6% 0px', threshold: 0.06});
+
+  function preparer(sel){
+    var els = Array.prototype.slice.call(document.querySelectorAll(sel));
+    els.forEach(function(el){
+      el.style.opacity = '0';
+      obsReveal.observe(el);
+    });
+  }
+  preparer('.sec-head');
+  preparer('.chiffre');
+  preparer('.video');
+  preparer('.video-cta');
+  preparer('.logo-carte');
+  preparer('.ev-titre');
+  preparer('.ev-liste span');
+  preparer('.mosaique');
+  preparer('.apropos-txt');
+  preparer('.reseau');
+  preparer('.temoin');
+  preparer('.plus');
+  preparer('.note');
+  preparer('.contact-boite');
+  preparer('.pied');
+
+  /* ---------- lignes numerotees qui se deplient facon Graphic Hunters ---------- */
+  var lignes = Array.prototype.slice.call(document.querySelectorAll('.projet, .service, .tarif'));
+
+  function hauteurRepliee(el){
+    var cs = getComputedStyle(el);
+    var titre = el.querySelector('h3');
+    if(!titre) return 80;
+    var r = el.getBoundingClientRect(), t = titre.getBoundingClientRect();
+    var pb = parseFloat(cs.paddingBottom) || 0;
+    return Math.max(56, Math.round(t.bottom - r.top + pb));
+  }
+
+  function ouvrirLigne(el, delai){
+    var h0 = parseInt(el.getAttribute('data-h0'), 10) || 80;
+    var hauteurAvant = el.style.height;
+    el.style.setProperty('--dl', (delai || 0) + 'ms');
+    el.classList.add('ouverte');
+    el.style.height = 'auto';
+    var pleine = Math.round(el.getBoundingClientRect().height);
+    el.style.height = hauteurAvant;
+    el.style.overflow = 'hidden';
+    if(!pleine || pleine <= h0){
+      el.style.height = '';
+      el.style.overflow = '';
+      return;
+    }
+    var anim = el.animate(
+      [{height: h0 + 'px'}, {height: (pleine + 1) + 'px'}],
+      {duration: 780, delay: delai || 0, easing: 'cubic-bezier(.22,.75,.2,1)', fill: 'backwards'});
+    anim.onfinish = function(){
+      el.style.height = '';
+      el.style.overflow = '';
+      try{ anim.cancel(); }catch(e){}
+    };
+  }
+
+  lignes.forEach(function(el){
+    var h0 = hauteurRepliee(el);
+    el.setAttribute('data-h0', h0);
+    el.style.height = h0 + 'px';
+    el.style.overflow = 'hidden';
+  });
+
+  var obsLignes = new IntersectionObserver(function(entries){
+    var n = 0;
+    entries.forEach(function(e){
+      if(!e.isIntersecting) return;
+      var d = Math.min(n, 4) * 130;
+      n++;
+      ouvrirLigne(e.target, d);
+      obsLignes.unobserve(e.target);
+    });
+  }, {rootMargin: '0px 0px -7% 0px', threshold: 0.06});
+  lignes.forEach(function(el){ obsLignes.observe(el); });
+
+  /* ---------- compteurs des chiffres cles ---------- */
+  function compter(b){
+    var noeud = b.firstChild;
+    if(!noeud || noeud.nodeType !== 3) return;
+    var m = /^(\d+)(.*)$/.exec(noeud.nodeValue.trim());
+    if(!m) return;
+    var cible = parseInt(m[1], 10), suffixe = m[2] || '', largeur = m[1].length;
+    var debut = performance.now(), duree = 1500;
+    function pas(t){
+      var p = Math.min(1, (t - debut) / duree);
+      var e = 1 - Math.pow(1 - p, 3);
+      var v = Math.round(cible * e);
+      var txt = String(v);
+      if(m[1].charAt(0) === '0') while(txt.length < largeur) txt = '0' + txt;
+      noeud.nodeValue = txt + suffixe;
+      if(p < 1) requestAnimationFrame(pas);
+    }
+    requestAnimationFrame(pas);
+  }
+  var zoneChiffres = document.querySelector('.chiffres');
+  if(zoneChiffres){
+    var obsChiffres = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(!e.isIntersecting) return;
+        obsChiffres.unobserve(e.target);
+        var bs = zoneChiffres.querySelectorAll('.chiffre b');
+        Array.prototype.forEach.call(bs, function(b, i){
+          setTimeout(function(){ compter(b); }, i * 90);
+        });
+      });
+    }, {threshold: 0.25});
+    obsChiffres.observe(zoneChiffres);
+  }
+
+  /* ---------- barre de navigation au defilement ---------- */
+  var nav = document.querySelector('.nav');
+  if(nav){
+    var majNav = function(){ nav.classList.toggle('defilee', (window.scrollY || window.pageYOffset) > 14); };
+    window.addEventListener('scroll', majNav, {passive: true});
+    majNav();
+  }
+
+  /* ---------- les images du hero reagissent au curseur ---------- */
+  var pile = document.querySelector('.hero-stack');
+  if(pile && window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches){
+    var images = pile.querySelectorAll('figure img');
+    var forces = [1.15, -0.85, -0.65, 0.95];
+    pile.addEventListener('pointermove', function(ev){
+      var r = pile.getBoundingClientRect();
+      if(!r.width || !r.height) return;
+      var x = (ev.clientX - r.left) / r.width - 0.5;
+      var y = (ev.clientY - r.top) / r.height - 0.5;
+      Array.prototype.forEach.call(images, function(img, i){
+        var f = forces[i % forces.length];
+        img.style.setProperty('--mx', (x * 14 * f).toFixed(1) + 'px');
+        img.style.setProperty('--my', (y * 14 * f).toFixed(1) + 'px');
+      });
+    });
+    pile.addEventListener('pointerleave', function(){
+      Array.prototype.forEach.call(images, function(img){
+        img.style.setProperty('--mx', '0px');
+        img.style.setProperty('--my', '0px');
+      });
+    });
+  }
+
+  html.classList.add('prete');
+})();
+</script>
 </body>
 </html>
